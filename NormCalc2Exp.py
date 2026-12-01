@@ -8,9 +8,11 @@ def MultPRN(PRN_Arr,num):
     for i in range(len(PRN_Arr)):
         PRN_Arr[i][1] *= num
 
-def Integrate(PRN):
+def Integrate(PRN,from_idx,to_idx):
     integral=0
     for i in range(1,len(PRN)):
+        if(i-1<from_idx):continue
+        if(i>to_idx):break
         integral += (abs(PRN[i][1])+abs(PRN[i-1][1]))*(PRN[i][0]-PRN[i-1][0])/2.0
     
     return integral
@@ -66,15 +68,18 @@ ExpPRN_fromW=ExpPRN_tup[1]
 ExpPRN_toW=ExpPRN_tup[2]
 ExpPRN=np.array(ExpPRN_tup[0])
 ExpPRN_Slice=ExpPRN[ExpPRN_fromW:ExpPRN_toW]
-ExpPRN_int=Integrate(ExpPRN_Slice)
+ExpPRN_int=Integrate(ExpPRN,ExpPRN_fromW,ExpPRN_toW)
+print(ExpPRN_int)
 
 CalcPRN_tup=PRNLines2Lists(CalcPRN,fromW,toW)
 CalcPRN=np.array(CalcPRN_tup[0])
 CalcPRN_fromW=CalcPRN_tup[1]
 CalcPRN_toW=CalcPRN_tup[2]
 #CalcPRN_Slice=CalcPRN[CalcPRN_fromW:CalcPRN_toW]
-CalcPRN_Int=Integrate(CalcPRN)
+CalcPRN_Int=Integrate(CalcPRN,CalcPRN_fromW,CalcPRN_toW)
+print(CalcPRN_Int)
 MultPRN(CalcPRN,ExpPRN_int/CalcPRN_Int)
+print(Integrate(CalcPRN,CalcPRN_fromW,CalcPRN_toW))
 #MultPRN(CalcPRN,)
 
 CalcPRNChiroFile=open(CalcPRNChiroFileName,'r')
@@ -86,7 +91,8 @@ CalcPRNChiro=np.array(CalcPRNChiro_tup[0])
 CalcPRNChiro_fromW=CalcPRNChiro_tup[1]
 CalcPRNChiro_toW=CalcPRNChiro_tup[2]
 CalcPRNChiro_Slice=CalcPRNChiro[CalcPRNChiro_fromW:CalcPRNChiro_toW]
-CalcPRNChiro_Int=Integrate(CalcPRNChiro_Slice)
+CalcPRNChiro_Int=Integrate(CalcPRNChiro_Slice,CalcPRNChiro_fromW,CalcPRNChiro_toW)
+#print(CalcPRNChiro_Int)
 MultPRN(CalcPRNChiro,ExpPRN_int/CalcPRN_Int)
 #MultPRN(CalcPRNChiro,)
 
